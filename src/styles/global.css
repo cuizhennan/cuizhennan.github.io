@@ -351,10 +351,11 @@ main { min-height: 65vh; }
   text-underline-offset: .2em;
 }
 .daily-reading .article-body a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.daily-reading .article-body .external-link::after { content: "\2060↗"; }
 .daily-reading .article-body > h1 + p + p:has(> strong) { margin-bottom: .4rem; }
 .daily-reading .article-body > h1 + p + p + ul { margin-top: 0; }
 .daily-reading .article-body > h1 + p + p + ul > li > a:first-child { font-weight: 700; }
-.daily-reading .article-body > h3 + p:has(> strong:only-child > a) {
+.daily-reading .article-body :is(h2, h3) + p:has(> strong:only-child > a) {
   margin: -.25rem 0 1.25rem;
   padding: .6rem .85rem;
   border-left: 2px solid var(--blue);
@@ -362,7 +363,75 @@ main { min-height: 65vh; }
   font-size: .91rem;
   line-height: 1.65;
 }
-.daily-reading .article-body > h3 + p:has(> strong:only-child > a) a { display: inline-block; }
+.daily-reading .article-body :is(h2, h3) + p:has(> strong:only-child > a) a { display: inline-block; }
+.daily-reading .daily-section > h2 { margin-top: clamp(3rem, 8vw, 4.5rem); }
+.daily-reading .daily-section > h3 { margin-top: 1.8em; }
+.daily-reading .daily-section h4 { margin-top: 1.4em; }
+
+.daily-reading [data-daily-section="news"] > ul > li { padding-block: .6rem; }
+.daily-reading [data-daily-section="news"] > ul > li + li { border-top: 1px solid var(--line); }
+.daily-reading [data-daily-section="routes"] > ul:has(> li > strong) {
+  display: grid;
+  gap: .5rem;
+  padding: 0;
+  list-style: none;
+}
+.daily-reading [data-daily-section="routes"] > ul:has(> li > strong) > li {
+  margin: 0;
+  padding: .7rem .9rem;
+  border-left: 2px solid var(--blue);
+  background: color-mix(in srgb, var(--blue) 6%, var(--surface));
+}
+.daily-reading [data-daily-section="reading"] > h3 { padding-top: .8rem; border-top: 1px solid var(--line); }
+.daily-reading [data-daily-section="reading"] > h3::before { content: none; }
+
+.daily-reading :is([data-daily-section="releases"], [data-daily-section="repos"]) > .daily-entry {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(.85rem, 3vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.daily-reading .daily-entry > :first-child { margin-top: 0; }
+.daily-reading .daily-entry > :last-child { margin-bottom: 0; }
+.daily-reading .daily-entry > h3::before { content: none; }
+.daily-reading .daily-entry + .daily-entry { margin-top: .9rem; }
+@media (min-width: 761px) {
+  .daily-reading [data-daily-section="releases"]:has(> .daily-entry:nth-child(2 of .daily-entry):last-child) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: .9rem;
+  }
+  .daily-reading [data-daily-section="releases"] > :not(.daily-entry) { grid-column: 1 / -1; }
+  .daily-reading [data-daily-section="releases"]:has(> .daily-entry:nth-child(2 of .daily-entry):last-child) > .daily-entry { margin-top: 0; }
+}
+.daily-reading [data-daily-section="repos"] > .daily-entry { border-top: 3px solid var(--green); }
+
+.daily-reading [data-daily-section="protocol"] > ol { padding-left: 1.75em; }
+.daily-reading [data-daily-section="protocol"] > ol > li { padding: .3rem 0 .3rem .65rem; border-left: 1px solid var(--line); }
+.daily-reading [data-daily-section="lesson"] > .callout-example { --callout-color: var(--green); }
+.daily-reading [data-daily-section="paper"] h4 { padding-top: .65rem; border-top: 1px solid var(--line); }
+
+.daily-reading [data-daily-section="analysis"] > h2 + p {
+  padding: clamp(.9rem, 3vw, 1.5rem);
+  border-left: 3px solid var(--mauve);
+  background: color-mix(in srgb, var(--mauve) 8%, var(--surface));
+  font-size: 1.1em;
+  line-height: 1.68;
+}
+.daily-reading [data-daily-section="followup"] > h3::before { content: none; }
+.daily-reading [data-daily-section="followup"] > h3:not(:first-of-type) {
+  padding-top: .85rem;
+  border-top: 1px dashed var(--line);
+}
+.daily-reading [data-daily-section="opinion"] > p {
+  max-width: 38rem;
+  margin-inline: auto;
+  font-family: var(--display);
+  font-size: 1.08em;
+  line-height: 1.95;
+}
 .daily-reading .mobile-toc { margin: 0 auto 1.25rem; }
 .daily-reading .mobile-toc summary { padding: .6rem .85rem; }
 .daily-reading .mobile-toc .toc-nav { max-height: 43vh; }

@@ -49,8 +49,13 @@ const latestWeekly = await readFile(
 for (const marker of ["data-toc-slug", "周报日期", "section-pager"]) {
   if (!latestWeekly.includes(marker)) throw new Error(`周报详情缺少章节导航标记：${marker}`);
 }
-for (const marker of ["dataset.enhanced", "table-scroll", "code-toolbar", "external-link", "callout-title", "dataset.callout"]) {
-  if (!latestReport.includes(marker)) throw new Error(`Markdown 增强脚本缺少标记：${marker}`);
+const reportScripts = await Promise.all(
+  [...latestReport.matchAll(/<script\b[^>]*\bsrc="\/(_astro\/[^"?#]+\.js)"/g)]
+    .map(([, asset]) => readFile(path.join(outputRoot, asset), "utf8")),
+);
+const reportWithScripts = [latestReport, ...reportScripts].join("\n");
+for (const marker of ["dataset.enhanced", "table-scroll", "code-toolbar", "external-link", "callout-title", "dataset.callout", "daily-section"]) {
+  if (!reportWithScripts.includes(marker)) throw new Error(`Markdown 增强脚本缺少标记：${marker}`);
 }
 
 const researchArticle = await readFile(

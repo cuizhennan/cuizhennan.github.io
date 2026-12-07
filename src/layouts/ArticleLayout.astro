@@ -149,6 +149,38 @@ const readingMinutes = contentSource ? Math.max(1, Math.ceil(hanCount / 400 + la
           const footnotes = children.findIndex((node, index) => index > start && node.hasAttribute("data-footnotes"));
           details.append(summary, ...children.slice(start, footnotes < 0 ? undefined : footnotes));
         }
+
+        const sections = ["news", "routes", "reading", "releases", "protocol", "lesson", "paper", "repos", "analysis", "followup", "opinion"];
+        const headings = [...body.querySelectorAll(":scope > h2")];
+        headings.forEach((heading) => {
+          const number = heading.textContent?.match(/^[^\p{L}\p{N}]*([1-9]|1[01])[.、．]\s/u)?.[1];
+          if (!number) return;
+          const section = document.createElement("section");
+          const kind = sections[Number(number) - 1];
+          section.className = "daily-section";
+          section.dataset.dailySection = kind;
+          heading.before(section);
+          let sibling: Element | null = heading;
+          while (sibling && (sibling === heading || sibling.tagName !== "H2") && !sibling.matches(".article-sources, [data-footnotes]")) {
+            const next: Element | null = sibling.nextElementSibling;
+            section.append(sibling);
+            sibling = next;
+          }
+
+          if (kind !== "releases" && kind !== "repos") return;
+          const entries = [...section.querySelectorAll(":scope > h3")];
+          entries.forEach((title) => {
+            const entry = document.createElement("div");
+            entry.className = "daily-entry";
+            title.before(entry);
+            let item: Element | null = title;
+            while (item && (item === title || item.tagName !== "H3")) {
+              const next: Element | null = item.nextElementSibling;
+              entry.append(item);
+              item = next;
+            }
+          });
+        });
       }
 
       body.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((link) => {
